@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a12" />
+  <title>Quiz Wheel — Trivia de 5 Rondas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Barra superior: logo, ronda/multiplicador, audio y pausa -->
+    <header class="top-bar" role="banner">
+      <div class="brand">
+        <span class="brand-wheel" aria-hidden="true">🎡</span>
+        <span class="brand-title">QUIZ WHEEL</span>
+      </div>
+      <div id="round-badge" class="round-badge hidden" aria-live="polite"></div>
+      <div class="top-controls">
+        <button id="btn-toggle-sfx" class="icon-btn" type="button" aria-label="Alternar efectos de sonido" title="Efectos de sonido">🔊</button>
+        <button id="btn-toggle-music" class="icon-btn" type="button" aria-label="Alternar música de fondo" title="Música de fondo">🎵</button>
+        <button id="btn-pause" class="icon-btn hidden" type="button" aria-label="Pausar partida" title="Pausa">⏸️</button>
+      </div>
+    </header>
+
+    <!-- Marcador de jugadores (visible durante la partida) -->
+    <aside id="players-hud" class="players-hud hidden" aria-label="Marcador de jugadores"></aside>
+
+    <!-- Escenario principal -->
+    <main id="stage" class="stage" aria-live="polite"></main>
+
+    <!-- Modal de pausa -->
+    <div id="pause-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="modal-card">
+        <h2 id="pause-title">Partida en pausa</h2>
+        <div class="modal-actions">
+          <button id="btn-resume" class="btn btn-primary" type="button">Seguir jugando</button>
+          <button id="btn-restart-match" class="btn btn-secondary" type="button">Reiniciar partida</button>
+          <button id="btn-exit-menu" class="btn btn-danger" type="button">Salir al menú</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
